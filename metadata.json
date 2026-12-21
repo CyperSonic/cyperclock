@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "CyperSonic"
+            }
+        ],
+        "Category": "Date and Time",
+        "Description": "A simple customizable desktop clock",
+        "Icon": "clock",
+        "Id": "com.cypersonic.cyperclock",
+        "License": "MIT",
+        "Name": "CyperClock",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "declarativeappletscript",
+    "X-Plasma-MainScript": "ui/main.qml"
+}

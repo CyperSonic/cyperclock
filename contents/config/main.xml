@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+
+    <kcfgfile name=""/>
+
+    <group name="General">
+        <entry name="clockColor" type="String">
+            <default>#E5C77A</default>
+        </entry>
+        <entry name="use24HourFormat" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="showSeconds" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="showDate" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="clockFontSize" type="Int">
+            <default>48</default>
+            <min>32</min>
+            <max>72</max>
+        </entry>
+
+        <entry name="backgroundOpacity" type="Int">
+            <default>20</default>
+            <min>0</min>
+            <max>100</max>
+        </entry>
+    </group>
+</kcfg>

@@ -12,28 +12,38 @@ Item {
     width: 360
     height: 170
 
-    property string currentTime:
-        Qt.formatTime(new Date(), "hh:mm:ss")
+    property string currentTime: ""
+    property string currentDate: ""
 
-    property string currentDate:
-        Qt.formatDate(new Date(), "dddd, d MMMM yyyy")
+    function updateClock() {
+        var now = new Date()
+        var format
+
+        if (plasmoid.configuration.use24HourFormat) {
+            format = plasmoid.configuration.showSeconds
+                ? "hh:mm:ss"
+                : "hh:mm"
+        } else {
+            format = plasmoid.configuration.showSeconds
+                ? "h:mm:ss AP"
+                : "h:mm AP"
+        }
+
+        currentTime = Qt.formatTime(now, format)
+        currentDate = Qt.formatDate(now, "dddd, d MMMM yyyy")
+    }
+
+    Component.onCompleted: updateClock()
 
     Timer {
         interval: 1000
         running: true
         repeat: true
 
-        onTriggered: {
-            root.currentTime =
-                Qt.formatTime(new Date(), "hh:mm:ss")
-
-            root.currentDate =
-                Qt.formatDate(new Date(), "dddd, d MMMM yyyy")
-        }
+        onTriggered: root.updateClock()
     }
 
-    Plasmoid.preferredRepresentation:
-        Plasmoid.fullRepresentation
+    Plasmoid.preferredRepresentation: Plasmoid.fullRepresentation
 
     Plasmoid.fullRepresentation: Item {
         Layout.minimumWidth: 360
@@ -56,7 +66,12 @@ Item {
             anchors.fill: parent
 
             radius: 20
-            color: "#0017191E"
+            color: Qt.rgba(
+            23 / 255,
+            25 / 255,
+            30 / 255,
+            plasmoid.configuration.backgroundOpacity / 100
+)
 
             border.color: "#88B89650"
             border.width: 1
@@ -84,9 +99,9 @@ Item {
 
                     text: root.currentTime
 
-                    color: "#E5C77A"
+                    color: plasmoid.configuration.clockColor
 
-                    font.pixelSize: 48
+                    font.pixelSize: plasmoid.configuration.clockFontSize
                     font.weight: Font.DemiBold
 
                     renderType: Text.NativeRendering
@@ -107,6 +122,7 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
 
                     text: root.currentDate
+                    visible: plasmoid.configuration.showDate
 
                     color: "#D5D5D5"
 

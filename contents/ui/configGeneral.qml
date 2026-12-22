@@ -96,4 +96,35 @@ ComboBox {
         plasmoid.configuration.clockColor = currentValue
     }
 }
+
+    Label {
+        text: i18n("Clock face")
+    }
+
+    ComboBox {
+        id: clockFaceSelector
+        Layout.fillWidth: true
+
+        model: [
+            { text: "Royal Digital", value: "RoyalDigital" },
+            { text: "Classic Analog", value: "ClassicAnalog" },
+            { text: "Flip Clock", value: "FlipClock" },
+            { text: "Minimal Digital", value: "MinimalDigital" },
+            { text: "Cyberpunk", value: "Cyberpunk" },
+            { text: "LED Digital", value: "LedDigital" }
+        ]
+
+        textRole: "text"
+        valueRole: "value"
+
+        Component.onCompleted: {
+            var selected = indexOfValue(plasmoid.configuration.clockFace)
+            currentIndex = selected >= 0 ? selected : 0
+        }
+
+        onActivated: {
+            plasmoid.configuration.clockFace = currentValue
+        }
+    }
+
 }

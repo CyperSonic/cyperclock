@@ -31,5 +31,8 @@
             <min>0</min>
             <max>100</max>
         </entry>
+        <entry name="clockFace" type="String">
+            <default>RoyalDigital</default>
+        </entry>
     </group>
 </kcfg>

@@ -111,7 +111,8 @@ ComboBox {
             { text: "Flip Clock", value: "FlipClock" },
             { text: "Minimal Digital", value: "MinimalDigital" },
             { text: "Cyberpunk", value: "Cyberpunk" },
-            { text: "LED Digital", value: "LedDigital" }
+            { text: "LED Digital", value: "LedDigital" },
+            { text: "Chronos Core", value: "ChronosCore" }
         ]
 
         textRole: "text"

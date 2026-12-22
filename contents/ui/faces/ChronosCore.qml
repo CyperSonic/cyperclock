@@ -229,6 +229,36 @@ Item {
         }
     }
 
+    CPUHistory {
+        id: cpuGraph
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: systemMonitor.bottom
+        anchors.topMargin: 105
+        values: systemMonitor.cpuHistory
+        width: 230
+        height: 45
+    }
+
+    Text {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: cpuGraph.bottom
+        anchors.topMargin: 4
+        text: "CPU ACTIVITY"
+        color: "#00E5FF"
+        font.pixelSize: 8
+        font.letterSpacing: 2
+    }
+
+    Text {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: cpuGraph.bottom
+        anchors.topMargin: 18
+        text: "UPTIME  " + Math.floor(systemMonitor.uptime / 3600) + "H " + Math.floor((systemMonitor.uptime % 3600) / 60) + "M"
+        color: "#E5C77A"
+        font.pixelSize: 9
+        font.family: "Monospace"
+    }
+
     Text {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: clock.bottom

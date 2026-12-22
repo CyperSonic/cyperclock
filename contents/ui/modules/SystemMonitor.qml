@@ -8,6 +8,7 @@ Item {
     property real ramUsage: 0
     property real temperature: -1
     property int uptime: 0
+    property var cpuHistory: []
     property bool available: false
 
     readonly property string monitorCommand:
@@ -27,6 +28,14 @@ Item {
                 var result = JSON.parse(data.stdout)
 
                 root.cpuUsage = result.cpu_percent
+
+                if (result.cpu_percent !== null) {
+                    var history = root.cpuHistory.slice()
+                    history.push(result.cpu_percent)
+                    if (history.length > 30)
+                        history.shift()
+                    root.cpuHistory = history
+                }
                 root.ramUsage = result.memory.usage_percent
                 root.temperature = result.temperature_c
                 root.uptime = result.uptime_seconds

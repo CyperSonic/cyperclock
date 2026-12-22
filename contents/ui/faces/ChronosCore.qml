@@ -12,8 +12,8 @@ Item {
     property color clockColor: "#E5C77A"
     property real backgroundOpacity: 0
 
-    implicitWidth: 360
-    implicitHeight: 280
+    implicitWidth: 420
+    implicitHeight: 520
 
     Item {
         id: clock
@@ -229,34 +229,95 @@ Item {
         }
     }
 
-    CPUHistory {
-        id: cpuGraph
+    Rectangle {
+        id: systemPanel
+        width: 340
+        height: 200
+        radius: 14
+        color: "#F00D1722"
+        border.width: 1
+        border.color: "#554A687C"
+
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: systemMonitor.bottom
-        anchors.topMargin: 105
-        values: systemMonitor.cpuHistory
-        width: 230
-        height: 45
-    }
+        anchors.topMargin: 115
 
-    Text {
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.top: cpuGraph.bottom
-        anchors.topMargin: 4
-        text: "CPU ACTIVITY"
-        color: "#00E5FF"
-        font.pixelSize: 8
-        font.letterSpacing: 2
-    }
+        Column {
+            anchors.fill: parent
+            anchors.margins: 18
+            spacing: 16
 
-    Text {
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.top: cpuGraph.bottom
-        anchors.topMargin: 18
-        text: "UPTIME  " + Math.floor(systemMonitor.uptime / 3600) + "H " + Math.floor((systemMonitor.uptime % 3600) / 60) + "M"
-        color: "#E5C77A"
-        font.pixelSize: 9
-        font.family: "Monospace"
+            Text {
+                text: "SYSTEM INTELLIGENCE"
+                color: "#00E5FF"
+                font.pixelSize: 11
+                font.bold: true
+                font.letterSpacing: 2
+            }
+
+            CPUHistory {
+                id: cpuGraph
+                width: parent.width
+                height: 60
+                values: systemMonitor.cpuHistory
+            }
+
+            Row {
+                width: parent.width
+
+                Text {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignRight
+                    text: "UPTIME  " +
+                        Math.floor(systemMonitor.uptime / 3600) + "H " +
+                        Math.floor((systemMonitor.uptime % 3600) / 60) + "M"
+                    color: "#E5C77A"
+                    font.pixelSize: 10
+                    font.family: "Monospace"
+                }
+            }
+
+            Column {
+                width: parent.width
+                spacing: 8
+
+                Row {
+                    width: parent.width
+
+                    Text {
+                        text: "DISK USAGE"
+                        color: "#AFC1D0"
+                        font.pixelSize: 8
+                        font.letterSpacing: 1
+                    }
+
+                    Text {
+                        width: 115
+                        horizontalAlignment: Text.AlignRight
+                        text: systemMonitor.diskUsed.toFixed(1) +
+                            " / " + systemMonitor.diskTotal.toFixed(1) + " GB"
+                        color: "#E5C77A"
+                        font.pixelSize: 9
+                        font.family: "Monospace"
+                    }
+                }
+
+                Rectangle {
+                    width: parent.width
+                    height: 5
+                    radius: 3
+                    color: "#354555"
+
+                    Rectangle {
+                        width: parent.width *
+                            Math.max(0, Math.min(100, systemMonitor.diskUsage)) / 100
+                        height: parent.height
+                        radius: 3
+                        color: "#00E5FF"
+                    }
+                }
+            }
+        }
     }
 
     Text {

@@ -6,6 +6,9 @@ Item {
 
     property real cpuUsage: 0
     property real ramUsage: 0
+    property real diskUsage: 0
+    property real diskUsed: 0
+    property real diskTotal: 0
     property real temperature: -1
     property int uptime: 0
     property var cpuHistory: []
@@ -37,6 +40,9 @@ Item {
                     root.cpuHistory = history
                 }
                 root.ramUsage = result.memory.usage_percent
+                root.diskUsage = result.disk.usage_percent
+                root.diskUsed = result.disk.used_gb
+                root.diskTotal = result.disk.total_gb
                 root.temperature = result.temperature_c
                 root.uptime = result.uptime_seconds
                 root.available = true

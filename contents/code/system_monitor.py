@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json
+import shutil
 import time
 from pathlib import Path
 
@@ -51,6 +52,19 @@ def read_uptime():
     except (OSError, ValueError, IndexError):
         return None
 
+
+def read_disk():
+    try:
+        usage = shutil.disk_usage("/")
+        return {
+            "total_gb": round(usage.total / (1024 ** 3), 1),
+            "used_gb": round(usage.used / (1024 ** 3), 1),
+            "free_gb": round(usage.free / (1024 ** 3), 1),
+            "usage_percent": round(usage.used / usage.total * 100, 1)
+        }
+    except OSError:
+        return None
+
 def main():
     previous_total, previous_idle = read_cpu()
     time.sleep(0.5)
@@ -66,6 +80,7 @@ def main():
     result = {
         "cpu_percent": cpu,
         "memory": read_memory(),
+        "disk": read_disk(),
         "temperature_c": read_temperature(),
         "uptime_seconds": read_uptime()
     }

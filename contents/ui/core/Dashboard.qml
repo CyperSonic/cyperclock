@@ -13,8 +13,8 @@ Item {
     property color clockColor: "#E5C77A"
     property real backgroundOpacity: 20
 
-    implicitWidth: 360
-    implicitHeight: 250
+    implicitWidth: 420
+    implicitHeight: 520
 
     Loader {
         id: faceLoader

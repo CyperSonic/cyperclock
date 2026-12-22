@@ -9,8 +9,8 @@ Item {
 
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
 
-    width: 360
-    height: 250
+    width: 420
+    height: 520
 
     property string currentTime: ""
     property string currentDate: ""
@@ -43,8 +43,8 @@ Item {
     Plasmoid.preferredRepresentation: Plasmoid.fullRepresentation
 
     Plasmoid.fullRepresentation: Item {
-        Layout.minimumWidth: 360
-        Layout.minimumHeight: 250
+        Layout.minimumWidth: 420
+        Layout.minimumHeight: 520
 
         Dashboard {
             anchors.fill: parent

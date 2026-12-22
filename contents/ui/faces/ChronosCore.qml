@@ -11,33 +11,33 @@ Item {
     property real backgroundOpacity: 0
 
     implicitWidth: 360
-    implicitHeight: 250
+    implicitHeight: 280
 
     Item {
         id: clock
-        width: 210
-        height: 210
+        width: 240
+        height: 240
         anchors.horizontalCenter: parent.horizontalCenter
         y: 0
 
         Rectangle {
             anchors.centerIn: parent
-            width: 204
-            height: 204
+            width: 232
+            height: 232
             radius: width / 2
             color: "transparent"
             border.width: 1
-            border.color: Qt.rgba(root.clockColor.r, root.clockColor.g, root.clockColor.b, 0.30)
+            border.color: "#5570EFFF"
         }
 
         Rectangle {
             anchors.centerIn: parent
-            width: 178
-            height: 178
+            width: 208
+            height: 208
             radius: width / 2
             color: "transparent"
             border.width: 1
-            border.color: Qt.rgba(root.clockColor.r, root.clockColor.g, root.clockColor.b, 0.18)
+            border.color: "#55E5C77A"
         }
 
         Item {
@@ -46,21 +46,21 @@ Item {
 
             Rectangle {
                 anchors.centerIn: parent
-                width: 190
-                height: 190
+                width: 220
+                height: 220
                 radius: width / 2
                 color: "transparent"
                 border.width: 2
-                border.color: Qt.rgba(root.clockColor.r, root.clockColor.g, root.clockColor.b, 0.65)
+                border.color: "#CC00E5FF"
             }
 
             Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
-                y: 7
+                y: 10
                 width: 7
                 height: 7
                 radius: 4
-                color: root.clockColor
+                color: "#00E5FF"
             }
 
             RotationAnimation {
@@ -82,17 +82,16 @@ Item {
                 var ctx = getContext("2d")
                 ctx.reset()
 
-                var seconds = 0
                 var parts = root.timeText.split(":")
-                if (parts.length >= 3)
-                    seconds = parseInt(parts[parts.length - 1]) || 0
+                var seconds = parts.length >= 3
+                    ? (parseInt(parts[parts.length - 1]) || 0) : 0
 
                 var angle = (seconds / 60) * Math.PI * 2
 
                 ctx.beginPath()
-                ctx.arc(width / 2, height / 2, 99,
+                ctx.arc(width / 2, height / 2, 114,
                         -Math.PI / 2, -Math.PI / 2 + angle, false)
-                ctx.strokeStyle = root.clockColor
+                ctx.strokeStyle = "#00E5FF"
                 ctx.lineWidth = 3
                 ctx.lineCap = "round"
                 ctx.stroke()
@@ -108,21 +107,21 @@ Item {
 
         Column {
             anchors.centerIn: parent
-            spacing: 5
+            spacing: 6
 
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: "CHRONOS CORE"
-                color: root.clockColor
-                font.pixelSize: 9
+                color: "#00E5FF"
+                font.pixelSize: 10
                 font.letterSpacing: 3
             }
 
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: root.timeText
-                color: root.clockColor
-                font.pixelSize: Math.min(root.clockFontSize, 34)
+                color: "#E5C77A"
+                font.pixelSize: Math.min(root.clockFontSize, 40)
                 font.weight: Font.DemiBold
                 font.family: "Monospace"
             }
@@ -140,7 +139,7 @@ Item {
     Text {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: clock.bottom
-        anchors.topMargin: 5
+        anchors.topMargin: 2
         text: root.dateText
         visible: root.showDate
         color: "#D5D5D5"

@@ -74,6 +74,49 @@ Item {
             }
         }
 
+        Repeater {
+            model: 60
+
+            delegate: Item {
+                width: 240
+                height: 240
+                rotation: index * 6
+
+                Rectangle {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    y: 5
+                    width: index % 5 === 0 ? 2 : 1
+                    height: index % 5 === 0 ? 9 : 4
+                    color: index % 5 === 0 ? "#00E5FF" : "#6683CFFF"
+                    opacity: index % 5 === 0 ? 0.9 : 0.5
+                }
+            }
+        }
+
+        Item {
+            id: secondOrbit
+            anchors.fill: parent
+
+            Rectangle {
+                x: 116
+                y: 20
+                width: 5
+                height: 5
+                radius: 3
+                color: "#E5C77A"
+            }
+
+            RotationAnimation {
+                target: secondOrbit
+                property: "rotation"
+                from: 0
+                to: -360
+                duration: 45000
+                loops: Animation.Infinite
+                running: true
+            }
+        }
+
         Canvas {
             id: progressRing
             anchors.fill: parent

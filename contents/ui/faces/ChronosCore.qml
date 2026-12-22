@@ -1,4 +1,5 @@
 import QtQuick 2.15
+import "../components"
 import "../modules"
 
 Item {
@@ -191,28 +192,40 @@ Item {
     Row {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: systemMonitor.bottom
-        anchors.topMargin: 2
-        spacing: 18
+        anchors.topMargin: 4
+        spacing: 24
 
-        Text {
-            text: systemMonitor.available ? "CPU " + systemMonitor.cpuUsage.toFixed(0) + "%" : "CPU --"
-            color: "#00E5FF"
-            font.pixelSize: 10
-            font.family: "Monospace"
+        SystemGauge {
+            label: "CPU"
+            value: systemMonitor.cpuUsage
+            gaugeColor: "#00E5FF"
         }
 
-        Text {
-            text: systemMonitor.available ? "RAM " + systemMonitor.ramUsage.toFixed(0) + "%" : "RAM --"
-            color: "#E5C77A"
-            font.pixelSize: 10
-            font.family: "Monospace"
+        SystemGauge {
+            label: "RAM"
+            value: systemMonitor.ramUsage
+            gaugeColor: "#E5C77A"
         }
 
-        Text {
-            text: systemMonitor.temperature >= 0 ? systemMonitor.temperature.toFixed(0) + "°C" : "TEMP --"
-            color: "#00E5FF"
-            font.pixelSize: 10
-            font.family: "Monospace"
+        Column {
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 5
+
+            Text {
+                text: systemMonitor.temperature >= 0
+                    ? systemMonitor.temperature.toFixed(0) + "°C"
+                    : "--°C"
+                color: "#00E5FF"
+                font.pixelSize: 15
+                font.bold: true
+            }
+
+            Text {
+                text: "TEMP"
+                color: "#BBBBBB"
+                font.pixelSize: 9
+                font.letterSpacing: 1
+            }
         }
     }
 

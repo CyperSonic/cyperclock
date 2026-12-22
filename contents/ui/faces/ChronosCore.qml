@@ -1,4 +1,5 @@
 import QtQuick 2.15
+import "../modules"
 
 Item {
     id: root
@@ -176,6 +177,42 @@ Item {
                 font.pixelSize: 8
                 font.letterSpacing: 2
             }
+        }
+    }
+
+    SystemMonitor {
+        id: systemMonitor
+        width: parent.width
+        height: 20
+        anchors.top: clock.bottom
+        anchors.topMargin: 20
+    }
+
+    Row {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.top: systemMonitor.bottom
+        anchors.topMargin: 2
+        spacing: 18
+
+        Text {
+            text: systemMonitor.available ? "CPU " + systemMonitor.cpuUsage.toFixed(0) + "%" : "CPU --"
+            color: "#00E5FF"
+            font.pixelSize: 10
+            font.family: "Monospace"
+        }
+
+        Text {
+            text: systemMonitor.available ? "RAM " + systemMonitor.ramUsage.toFixed(0) + "%" : "RAM --"
+            color: "#E5C77A"
+            font.pixelSize: 10
+            font.family: "Monospace"
+        }
+
+        Text {
+            text: systemMonitor.temperature >= 0 ? systemMonitor.temperature.toFixed(0) + "°C" : "TEMP --"
+            color: "#00E5FF"
+            font.pixelSize: 10
+            font.family: "Monospace"
         }
     }
 

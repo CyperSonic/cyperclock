@@ -13,6 +13,7 @@ Item {
     property int uptime: 0
     property var cpuHistory: []
     property bool available: false
+    property int refreshInterval: 3000
 
     readonly property string monitorCommand:
         "python3 " + decodeURIComponent(
@@ -60,7 +61,7 @@ Item {
     Component.onCompleted: refresh()
 
     Timer {
-        interval: 3000
+        interval: root.refreshInterval
         running: true
         repeat: true
         onTriggered: root.refresh()

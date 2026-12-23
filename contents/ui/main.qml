@@ -15,6 +15,10 @@ Item {
     property string currentTime: ""
     property string currentDate: ""
 
+    PerformanceManager {
+        id: performanceManager
+    }
+
     function updateClock() {
         var now = new Date()
         var format
@@ -34,7 +38,7 @@ Item {
     Component.onCompleted: updateClock()
 
     Timer {
-        interval: 1000
+        interval: performanceManager.effectiveUpdateInterval
         running: true
         repeat: true
         onTriggered: root.updateClock()
@@ -57,6 +61,12 @@ Item {
             clockFontSize: plasmoid.configuration.clockFontSize
             clockColor: plasmoid.configuration.clockColor
             backgroundOpacity: plasmoid.configuration.backgroundOpacity
+            systemMonitorInterval: performanceManager.systemMonitorInterval
+            activeTheme: plasmoid.configuration.activeTheme
+            glowIntensity: plasmoid.configuration.glowIntensity
+            useCustomColors: plasmoid.configuration.useCustomColors
+            customAccentColor: plasmoid.configuration.customAccentColor
+            customSecondaryColor: plasmoid.configuration.customSecondaryColor
         }
     }
 }

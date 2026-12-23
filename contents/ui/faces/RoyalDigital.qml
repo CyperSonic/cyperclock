@@ -12,6 +12,10 @@ Item {
     property int clockFontSize: 48
     property color clockColor: "#E5C77A"
     property real backgroundOpacity: 20
+    property int systemMonitorInterval: 2000
+    property color themeAccent: "#00E5FF"
+    property color themeSecondary: "#E5C77A"
+    property int glowIntensity: 100
 
     implicitWidth: 360
     implicitHeight: 170

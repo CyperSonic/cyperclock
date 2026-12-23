@@ -128,4 +128,107 @@ ComboBox {
         }
     }
 
+
+    Label {
+        text: i18n("Visual theme")
+    }
+
+    ComboBox {
+        id: themeSelector
+        Layout.fillWidth: true
+
+        model: [
+            { text: "Royal Gold", value: "RoyalGold" },
+            { text: "Cyberpunk", value: "Cyberpunk" },
+            { text: "Matrix", value: "Matrix" },
+            { text: "Ghost Protocol", value: "GhostProtocol" }
+        ]
+
+        textRole: "text"
+        valueRole: "value"
+
+        Component.onCompleted: {
+            var selected = indexOfValue(plasmoid.configuration.activeTheme)
+            currentIndex = selected >= 0 ? selected : 0
+        }
+
+        onActivated: {
+            plasmoid.configuration.activeTheme = currentValue
+        }
+    }
+
+    Label {
+        text: i18n("Glow intensity: %1%", plasmoid.configuration.glowIntensity)
+    }
+
+    Slider {
+        Layout.fillWidth: true
+        from: 0
+        to: 100
+        stepSize: 1
+        value: plasmoid.configuration.glowIntensity
+
+        onMoved: {
+            plasmoid.configuration.glowIntensity = Math.round(value)
+        }
+    }
+
+    Label {
+        text: i18n("Custom Colours")
+        font.bold: true
+    }
+
+    CheckBox {
+        text: i18n("Use custom colours")
+        checked: plasmoid.configuration.useCustomColors
+
+        onToggled: {
+            plasmoid.configuration.useCustomColors = checked
+        }
+    }
+
+    Label {
+        text: i18n("Accent colour (hex)")
+    }
+
+    TextField {
+        id: customAccentInput
+        Layout.fillWidth: true
+        enabled: plasmoid.configuration.useCustomColors
+        text: plasmoid.configuration.customAccentColor
+        placeholderText: "#00E5FF"
+
+        validator: RegExpValidator {
+            regExp: /^#[0-9A-Fa-f]{6}$/
+        }
+
+        onEditingFinished: {
+            if (acceptableInput) {
+                plasmoid.configuration.customAccentColor = text
+            }
+        }
+    }
+
+    Label {
+        text: i18n("Secondary colour (hex)")
+    }
+
+    TextField {
+        id: customSecondaryInput
+        Layout.fillWidth: true
+        enabled: plasmoid.configuration.useCustomColors
+        text: plasmoid.configuration.customSecondaryColor
+        placeholderText: "#E5C77A"
+
+        validator: RegExpValidator {
+            regExp: /^#[0-9A-Fa-f]{6}$/
+        }
+
+        onEditingFinished: {
+            if (acceptableInput) {
+                plasmoid.configuration.customSecondaryColor = text
+            }
+        }
+    }
+
 }

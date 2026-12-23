@@ -1,13 +1,11 @@
-import QtQuick 2.15
-import QtQuick.Layouts 1.15
-import org.kde.plasma.plasmoid 2.0
-import org.kde.plasma.core 2.0 as PlasmaCore
+import QtQuick
+import QtQuick.Layouts
+import org.kde.plasma.plasmoid
 import "core"
 
-Item {
+PlasmoidItem {
     id: root
 
-    Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
 
     width: 420
     height: 520
@@ -44,9 +42,9 @@ Item {
         onTriggered: root.updateClock()
     }
 
-    Plasmoid.preferredRepresentation: Plasmoid.fullRepresentation
+    preferredRepresentation: fullRepresentation
 
-    Plasmoid.fullRepresentation: Item {
+    fullRepresentation: Item {
         Layout.minimumWidth: 420
         Layout.minimumHeight: 520
 

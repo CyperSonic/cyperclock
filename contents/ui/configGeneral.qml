@@ -1,8 +1,8 @@
 
-import QtQuick 2.0
-import QtQuick.Controls 2.15
-import QtQuick.Layouts 1.15
-import org.kde.plasma.plasmoid 2.0
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import org.kde.plasma.plasmoid
 
 ColumnLayout {
     spacing: 16

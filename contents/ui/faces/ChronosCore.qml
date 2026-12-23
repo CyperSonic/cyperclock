@@ -1,9 +1,14 @@
 import QtQuick 2.15
 import "../components"
 import "../modules"
+import "../core"
 
 Item {
     id: root
+
+    AnimationManager {
+        id: animationManager
+    }
 
     property string timeText: "00:00:00"
     property string dateText: ""
@@ -11,6 +16,10 @@ Item {
     property int clockFontSize: 48
     property color clockColor: "#E5C77A"
     property real backgroundOpacity: 0
+    property int systemMonitorInterval: 2000
+    property color themeAccent: "#00E5FF"
+    property color themeSecondary: "#E5C77A"
+    property int glowIntensity: 100
 
     implicitWidth: 420
     implicitHeight: 520
@@ -29,7 +38,7 @@ Item {
             radius: width / 2
             color: "transparent"
             border.width: 1
-            border.color: "#5570EFFF"
+            border.color: Qt.rgba(root.themeAccent.r, root.themeAccent.g, root.themeAccent.b, 0.34)
         }
 
         Rectangle {
@@ -39,12 +48,13 @@ Item {
             radius: width / 2
             color: "transparent"
             border.width: 1
-            border.color: "#55E5C77A"
+            border.color: Qt.rgba(root.themeSecondary.r, root.themeSecondary.g, root.themeSecondary.b, 0.34)
         }
 
         Item {
             id: rotatingRing
             anchors.fill: parent
+            opacity: root.glowIntensity / 100.0
 
             Rectangle {
                 anchors.centerIn: parent
@@ -53,7 +63,7 @@ Item {
                 radius: width / 2
                 color: "transparent"
                 border.width: 2
-                border.color: "#CC00E5FF"
+                border.color: root.themeAccent
             }
 
             Rectangle {
@@ -62,7 +72,7 @@ Item {
                 width: 7
                 height: 7
                 radius: 4
-                color: "#00E5FF"
+                color: root.themeAccent
             }
 
             RotationAnimation {
@@ -72,7 +82,7 @@ Item {
                 to: 360
                 duration: 30000
                 loops: Animation.Infinite
-                running: true
+                running: animationManager.animationsEnabled && !animationManager.reducedMotion
             }
         }
 
@@ -89,7 +99,7 @@ Item {
                     y: 5
                     width: index % 5 === 0 ? 2 : 1
                     height: index % 5 === 0 ? 9 : 4
-                    color: index % 5 === 0 ? "#00E5FF" : "#6683CFFF"
+                    color: index % 5 === 0 ? root.themeAccent : Qt.rgba(root.themeAccent.r, root.themeAccent.g, root.themeAccent.b, 0.4)
                     opacity: index % 5 === 0 ? 0.9 : 0.5
                 }
             }
@@ -98,6 +108,7 @@ Item {
         Item {
             id: secondOrbit
             anchors.fill: parent
+            opacity: root.glowIntensity / 100.0
 
             Rectangle {
                 x: 116
@@ -105,7 +116,7 @@ Item {
                 width: 5
                 height: 5
                 radius: 3
-                color: "#E5C77A"
+                color: root.themeSecondary
             }
 
             RotationAnimation {
@@ -115,7 +126,7 @@ Item {
                 to: -360
                 duration: 45000
                 loops: Animation.Infinite
-                running: true
+                running: animationManager.animationsEnabled && !animationManager.reducedMotion
             }
         }
 
@@ -136,7 +147,7 @@ Item {
                 ctx.beginPath()
                 ctx.arc(width / 2, height / 2, 114,
                         -Math.PI / 2, -Math.PI / 2 + angle, false)
-                ctx.strokeStyle = "#00E5FF"
+                ctx.strokeStyle = root.themeAccent.toString()
                 ctx.lineWidth = 3
                 ctx.lineCap = "round"
                 ctx.stroke()
@@ -157,7 +168,7 @@ Item {
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: "CHRONOS CORE"
-                color: "#00E5FF"
+                color: root.themeAccent
                 font.pixelSize: 10
                 font.letterSpacing: 3
             }
@@ -165,7 +176,7 @@ Item {
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: root.timeText
-                color: "#E5C77A"
+                color: root.clockColor
                 font.pixelSize: Math.min(root.clockFontSize, 40)
                 font.weight: Font.DemiBold
                 font.family: "Monospace"
@@ -185,6 +196,7 @@ Item {
         id: systemMonitor
         width: parent.width
         height: 20
+        refreshInterval: root.systemMonitorInterval
         anchors.top: clock.bottom
         anchors.topMargin: 20
     }
@@ -198,13 +210,13 @@ Item {
         SystemGauge {
             label: "CPU"
             value: systemMonitor.cpuUsage
-            gaugeColor: "#00E5FF"
+            gaugeColor: root.themeAccent
         }
 
         SystemGauge {
             label: "RAM"
             value: systemMonitor.ramUsage
-            gaugeColor: "#E5C77A"
+            gaugeColor: root.themeSecondary
         }
 
         Column {
@@ -215,7 +227,7 @@ Item {
                 text: systemMonitor.temperature >= 0
                     ? systemMonitor.temperature.toFixed(0) + "°C"
                     : "--°C"
-                color: "#00E5FF"
+                color: root.themeAccent
                 font.pixelSize: 15
                 font.bold: true
             }
@@ -236,7 +248,7 @@ Item {
         radius: 14
         color: "#F00D1722"
         border.width: 1
-        border.color: "#554A687C"
+        border.color: Qt.rgba(root.themeAccent.r, root.themeAccent.g, root.themeAccent.b, 0.34)
 
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: systemMonitor.bottom
@@ -249,7 +261,7 @@ Item {
 
             Text {
                 text: "SYSTEM INTELLIGENCE"
-                color: "#00E5FF"
+                color: root.themeAccent
                 font.pixelSize: 11
                 font.bold: true
                 font.letterSpacing: 2
@@ -271,7 +283,7 @@ Item {
                     text: "UPTIME  " +
                         Math.floor(systemMonitor.uptime / 3600) + "H " +
                         Math.floor((systemMonitor.uptime % 3600) / 60) + "M"
-                    color: "#E5C77A"
+                    color: root.themeSecondary
                     font.pixelSize: 10
                     font.family: "Monospace"
                 }
@@ -296,7 +308,7 @@ Item {
                         horizontalAlignment: Text.AlignRight
                         text: systemMonitor.diskUsed.toFixed(1) +
                             " / " + systemMonitor.diskTotal.toFixed(1) + " GB"
-                        color: "#E5C77A"
+                        color: root.themeSecondary
                         font.pixelSize: 9
                         font.family: "Monospace"
                     }
@@ -313,7 +325,7 @@ Item {
                             Math.max(0, Math.min(100, systemMonitor.diskUsage)) / 100
                         height: parent.height
                         radius: 3
-                        color: "#00E5FF"
+                        color: root.themeAccent
                     }
                 }
             }

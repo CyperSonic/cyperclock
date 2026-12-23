@@ -1,5 +1,5 @@
-import QtQuick 2.15
-import org.kde.plasma.core 2.0 as PlasmaCore
+import QtQuick
+import org.kde.plasma.plasma5support as Plasma5Support
 
 Item {
     id: root
@@ -20,7 +20,7 @@ Item {
             Qt.resolvedUrl("../../code/system_monitor.py").toString().replace("file://", "")
         )
 
-    PlasmaCore.DataSource {
+    Plasma5Support.DataSource {
         id: monitorSource
         engine: "executable"
 

@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "CyperSonic"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "NEXUS - A futuristic desktop command centre",
+        "Icon": "utilities-system-monitor",
+        "Id": "com.cypersonic.nexus",
+        "License": "MIT",
+        "Name": "NEXUS",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
